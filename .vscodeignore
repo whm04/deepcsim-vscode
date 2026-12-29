@@ -1,0 +1,10 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!out/src/**/*.js
+!python/**/*.py
+!python/deepcsim/LICENSE
+!python/deepcsim/VERSION
+!media/**

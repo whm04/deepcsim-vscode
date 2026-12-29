@@ -1,0 +1,254 @@
+{
+  "name": "deepcsim-vscode",
+  "displayName": "DeepCSIM",
+  "description": "Find similar and duplicated Python functions as you work, powered by AST analysis.",
+  "version": "0.3.0",
+  "publisher": "whm04",
+  "author": {
+    "name": "Wahib Mzali"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/whm04/deepcsim-vscode.git"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/whm04/deepcsim-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/whm04/deepcsim-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "python",
+    "duplicate code",
+    "similarity",
+    "clone detection",
+    "ast"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "DeepCSIM runs the Python interpreter configured for the workspace."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "DeepCSIM reads Python files from disk."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "deepcsim.scanWorkspace",
+        "title": "Scan Workspace",
+        "category": "DeepCSIM",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "deepcsim.findSimilarFunctions",
+        "title": "Find Similar Functions",
+        "category": "DeepCSIM"
+      },
+      {
+        "command": "deepcsim.findSimilarFiles",
+        "title": "Find Similar Files",
+        "category": "DeepCSIM"
+      },
+      {
+        "command": "deepcsim.findSimilarToClipboard",
+        "title": "Find Code Similar to Clipboard",
+        "category": "DeepCSIM"
+      },
+      {
+        "command": "deepcsim.clearResults",
+        "title": "Clear Results",
+        "category": "DeepCSIM",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "deepcsim.openSettings",
+        "title": "Open Settings",
+        "category": "DeepCSIM",
+        "icon": "$(gear)"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "deepcsim.editor",
+        "label": "DeepCSIM"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "deepcsim.editor",
+          "group": "1_modification@90",
+          "when": "editorLangId == python && resourceScheme == file"
+        }
+      ],
+      "deepcsim.editor": [
+        {
+          "command": "deepcsim.findSimilarFunctions",
+          "group": "1_find@1"
+        },
+        {
+          "command": "deepcsim.findSimilarFiles",
+          "group": "1_find@2"
+        },
+        {
+          "command": "deepcsim.findSimilarToClipboard",
+          "group": "1_find@3"
+        },
+        {
+          "command": "deepcsim.scanWorkspace",
+          "group": "2_scan@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "deepcsim.findSimilarFiles",
+          "group": "3_compare@90",
+          "when": "resourceExtname == .py && resourceScheme == file"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "deepcsim.scanWorkspace",
+          "group": "navigation@1",
+          "when": "view == deepcsim.results"
+        },
+        {
+          "command": "deepcsim.clearResults",
+          "group": "navigation@2",
+          "when": "view == deepcsim.results"
+        },
+        {
+          "command": "deepcsim.openSettings",
+          "group": "navigation@3",
+          "when": "view == deepcsim.results"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "deepcsim.findSimilarFunctions",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "deepcsim.findSimilarFiles",
+          "when": "editorLangId == python"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "deepcsim-results",
+          "title": "DeepCSIM",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "deepcsim-results": [
+        {
+          "id": "deepcsim.results",
+          "name": "Similar Code",
+          "type": "webview",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DeepCSIM",
+      "properties": {
+        "deepcsim.threshold": {
+          "type": "number",
+          "default": 80,
+          "minimum": 0,
+          "maximum": 100,
+          "scope": "resource",
+          "markdownDescription": "Minimum similarity score (0-100) for two functions to be reported."
+        },
+        "deepcsim.minStatements": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "scope": "resource",
+          "markdownDescription": "Ignore functions with fewer statements than this. Tiny functions such as getters nearly always look alike. The function under the cursor is never ignored."
+        },
+        "deepcsim.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource",
+          "default": [
+            "node_modules",
+            "site-packages",
+            "build",
+            "dist",
+            "env"
+          ],
+          "markdownDescription": "File or folder names to skip (exact names, not globs). Names starting with a dot, `venv` and `__pycache__` are always skipped."
+        },
+        "deepcsim.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Path to a Python 3.8+ interpreter. When empty, uses the interpreter selected in the Python extension, then the newest one on your PATH. Files that use syntax newer than this interpreter are skipped."
+        },
+        "deepcsim.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Show the number of similar functions above each function."
+        },
+        "deepcsim.scanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "markdownDescription": "Refresh a Python file's matches when it is saved. Each refresh reads every Python file in the workspace folder."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "deepcsim.findSimilarFunctions",
+        "key": "shift+alt+d",
+        "when": "editorTextFocus && editorLangId == python"
+      }
+    ],
+    "configurationDefaults": {
+      "diffEditor.useInlineViewWhenSpaceIsLimited": false
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "npm run build && node --test \"out/test/*.test.js\"",
+    "test:integration": "npm run build && node out/test/integration/run.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.106",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,75 @@
+:root { --gap: 12px; --line: var(--vscode-widget-border, var(--vscode-panel-border, rgba(128, 128, 128, .3))); }
+* { box-sizing: border-box; }
+body { padding: 0 var(--gap) 20px; color: var(--vscode-foreground); font: var(--vscode-font-size)/1.45 var(--vscode-font-family); }
+h1 { margin: 12px 0 2px; font-size: 1.25em; font-weight: 600; overflow-wrap: anywhere; }
+p { margin: 0; }
+.muted { color: var(--vscode-descriptionForeground); }
+.small { font-size: .92em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+.link { color: var(--vscode-textLink-foreground); overflow-wrap: anywhere; }
+.link:hover { color: var(--vscode-textLink-activeForeground); text-decoration: underline; }
+.primary { display: block; width: 100%; max-width: 300px; margin-top: 14px; padding: 6px 12px; border-radius: 3px; text-align: center;
+  color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 1px solid var(--vscode-button-border, transparent); }
+.primary:hover { background: var(--vscode-button-hoverBackground); }
+.secondary { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.message { padding-top: 6px; }
+.message p { margin-top: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.track { height: 4px; margin: 14px 0 0; border-radius: 2px; overflow: hidden; background: var(--line); }
+.fill { height: 100%; border-radius: 2px; background: var(--vscode-progressBar-background); }
+.fill.busy { width: 30%; animation: slide 1.4s ease-in-out infinite alternate; }
+@keyframes slide { to { transform: translateX(233%); } }
+@media (prefers-reduced-motion: reduce) { .fill.busy { width: 100%; opacity: .5; animation: none; } }
+.filter { width: 100%; margin-top: 12px; padding: 4px 8px; font: inherit; border-radius: 3px; color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--line)); }
+.filter::placeholder { color: var(--vscode-input-placeholderForeground); }
+.group { display: flex; gap: 8px; align-items: baseline; margin: 18px 0 0; font-size: 1em; font-weight: 600; overflow-wrap: anywhere; }
+.group span:last-child { margin-left: auto; font-weight: 400; }
+.card { margin-top: 10px; border: 1px solid var(--vscode-contrastBorder, var(--line)); border-radius: 6px; overflow: hidden; background: var(--vscode-editor-background); }
+.card.active { border-color: var(--vscode-focusBorder); }
+.head { display: flex; gap: 12px; align-items: center; padding: 12px; }
+.high { --level: var(--vscode-charts-green); }
+.mid { --level: var(--vscode-charts-yellow); }
+.low { --level: var(--vscode-descriptionForeground); }
+.ring { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke-width: 3; }
+.ring-track { stroke: var(--line); }
+.ring-fill { stroke: var(--level); }
+.level { margin-top: 2px; color: var(--level); }
+.names { min-width: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.side + .side { margin-top: 4px; }
+pre { margin: 0; padding: 8px 12px; max-height: 260px; overflow: auto; border-top: 1px solid var(--line);
+  color: var(--vscode-editor-foreground); font: var(--vscode-editor-font-size)/1.5 var(--vscode-editor-font-family); tab-size: 4; }
+.keyword { color: var(--vscode-symbolIcon-keywordForeground, inherit); font-weight: 600; }
+.function { color: var(--vscode-symbolIcon-functionForeground, inherit); }
+.string { color: var(--vscode-debugTokenExpression-string, inherit); }
+.number { color: var(--vscode-debugTokenExpression-number, inherit); }
+.comment { color: var(--vscode-descriptionForeground); font-style: italic; }
+.actions { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px; border-top: 1px solid var(--line); }
+.action { padding: 3px 8px; border-radius: 4px; border: 1px solid var(--vscode-contrastBorder, var(--line));
+  color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+.action:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.action[aria-expanded=true] { border-color: var(--vscode-focusBorder); }
+.action.main { border-color: var(--vscode-contrastBorder, transparent); color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+.action.main:hover { background: var(--vscode-button-hoverBackground); }
+.why { padding: 2px 12px 12px; border-top: 1px solid var(--line); }
+.measure { display: flex; justify-content: space-between; margin-top: 10px; }
+.why .track { margin: 4px 0 3px; }
+.why .fill { background: var(--vscode-charts-blue); }
+header { position: sticky; top: 0; z-index: 1; margin: 0 calc(-1 * var(--gap)); padding: 1px var(--gap) 10px;
+  border-bottom: 1px solid var(--line); background: var(--vscode-sideBar-background); }
+.back { margin-top: 10px; }
+.back + h1 { margin-top: 4px; }
+.subject { color: var(--vscode-foreground); overflow-wrap: anywhere; }
+.threshold { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.threshold label { flex: none; }
+.threshold output { min-width: 2.8em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider { flex: 1; min-width: 40px; margin: 0; accent-color: var(--vscode-button-background); cursor: pointer; }
+.summary { margin-top: 10px; }
+.tips { margin: 6px 0 0; padding-left: 18px; }
+.tips li { margin-top: 6px; }
+kbd { padding: 1px 5px; border-radius: 3px; font: inherit; font-size: .92em; color: var(--vscode-keybindingLabel-foreground);
+  background: var(--vscode-keybindingLabel-background); border: 1px solid var(--vscode-keybindingLabel-border, var(--line)); }
+[hidden] { display: none !important; }
